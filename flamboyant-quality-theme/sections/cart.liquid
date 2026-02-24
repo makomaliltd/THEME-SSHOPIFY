@@ -1,0 +1,466 @@
+{% comment %}
+  This section is used in the cart template to render /cart page with an
+  overview of the items in customer's cart.
+
+  https://shopify.dev/docs/storefronts/themes/architecture/templates/cart
+{% endcomment %}
+
+<div class="cart-section">
+  <h1>{{ 'cart.title' | t }}</h1>
+  
+  {% if cart.items.size == 0 %}
+    <div class="empty-cart">
+      <h2>Your cart is empty</h2>
+      <p>Looks like you haven't added any items to your cart yet.</p>
+      <a href="{{ routes.root_url }}" class="btn btn-primary">Continue Shopping</a>
+    </div>
+  {% else %}
+    <form action="{{ routes.cart_url }}" method="post" class="cart-form">
+      <div class="cart-items">
+        {% for item in cart.items %}
+          <div class="cart-item">
+            <div class="cart-item-image">
+              {% render 'image', image: item.image, url: item.url %}
+            </div>
+            
+            <div class="cart-item-info">
+              <h3>{{ item.product.title }}</h3>
+              {% if item.variant.title != 'Default Title' %}
+                <p class="cart-item-variant">{{ item.variant.title }}</p>
+              {% endif %}
+              <a href="{{ item.url_to_remove }}" class="cart-item-remove">{{ 'cart.remove' | t }}</a>
+            </div>
+            
+            <div class="cart-item-quantity">
+              <div class="quantity-control">
+                <button type="button" class="quantity-btn decrease" data-line="{{ forloop.index0 }}">-</button>
+                <input type="number" name="updates[]" value="{{ item.quantity }}" min="1" class="quantity-input">
+                <button type="button" class="quantity-btn increase" data-line="{{ forloop.index0 }}">+</button>
+              </div>
+            </div>
+            
+            <div class="cart-item-price">
+              <span class="price">{{ item.final_price | money }}</span>
+              <span class="subtotal">{{ item.final_line_price | money }}</span>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      
+      <div class="cart-summary">
+        <div class="cart-summary-section">
+          <h3>Order Summary</h3>
+          
+          <div class="summary-item">
+            <span>Subtotal</span>
+            <span>{{ cart.subtotal_price | money }}</span>
+          </div>
+          
+          {% if cart.shipping_address %}
+            <div class="summary-item">
+              <span>Shipping</span>
+              <span>{{ cart.shipping_price | money }}</span>
+            </div>
+          {% else %}
+            <div class="summary-item">
+              <span>Shipping</span>
+              <span>Calculated at checkout</span>
+            </div>
+          {% endif %}
+          
+          {% if cart.taxes_included %}
+            <div class="summary-item">
+              <span>Tax</span>
+              <span>Included</span>
+            </div>
+          {% elsif cart.tax_price > 0 %}
+            <div class="summary-item">
+              <span>Tax</span>
+              <span>{{ cart.tax_price | money }}</span>
+            </div>
+          {% endif %}
+          
+          <div class="summary-item total">
+            <span>Total</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+        </div>
+        
+        <div class="cart-actions">
+          <button type="submit" name="update" value="{{ 'cart.update' | t }}" class="btn btn-secondary update-cart">Update Cart</button>
+          <button type="submit" name="checkout" value="{{ 'cart.checkout' | t }}" class="btn btn-primary checkout-btn">Proceed to Checkout</button>
+        </div>
+        
+        {% if additional_checkout_buttons %}
+          <div class="express-checkout">
+            <p>or checkout with</p>
+            <div class="express-checkout-buttons">
+              {{ content_for_additional_checkout_buttons }}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </form>
+  {% endif %}
+</div>
+
+{% stylesheet %}
+.cart-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.cart-section h1 {
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+  text-align: center;
+}
+
+.empty-cart {
+  text-align: center;
+  padding: 4rem 0;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.empty-cart h2 {
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+}
+
+.empty-cart p {
+  margin-bottom: 2rem;
+  color: #6c757d;
+}
+
+.cart-form {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 2rem;
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 100px 1fr 150px 150px;
+  gap: 1rem;
+  padding: 1.5rem;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.cart-item:hover {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.cart-item-image {
+  width: 100px;
+  height: 100px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.cart-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-item-info h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.cart-item-variant {
+  margin-bottom: 0.5rem;
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.cart-item-remove {
+  font-size: 0.9rem;
+  color: #dc3545;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.cart-item-remove:hover {
+  color: #c82333;
+  text-decoration: underline;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.quantity-btn {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #ced4da;
+  background-color: #ffffff;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.quantity-btn:hover {
+  background-color: #e9ecef;
+}
+
+.quantity-input {
+  width: 60px;
+  padding: 0.5rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.cart-item-price {
+  text-align: right;
+}
+
+.cart-item-price .price {
+  display: block;
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+.cart-item-price .subtotal {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.cart-summary {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 2rem;
+  position: sticky;
+  top: 2rem;
+  align-self: start;
+}
+
+.cart-summary-section h3 {
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.summary-item:last-child {
+  border-bottom: none;
+}
+
+.summary-item.total {
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding-top: 1rem;
+  border-top: 2px solid #e9ecef;
+  margin-top: 1rem;
+}
+
+.cart-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.express-checkout {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid #e9ecef;
+}
+
+.express-checkout p {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #6c757d;
+}
+
+.express-checkout-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .cart-section {
+    padding: 1rem;
+  }
+  
+  .cart-section h1 {
+    font-size: 2rem;
+  }
+  
+  .cart-form {
+    grid-template-columns: 1fr;
+  }
+  
+  .cart-item {
+    grid-template-columns: 80px 1fr;
+    grid-template-areas:
+      "image info"
+      "quantity price";
+    gap: 0.75rem;
+  }
+  
+  .cart-item-image {
+    grid-area: image;
+    width: 80px;
+    height: 80px;
+  }
+  
+  .cart-item-info {
+    grid-area: info;
+  }
+  
+  .cart-item-quantity {
+    grid-area: quantity;
+  }
+  
+  .cart-item-price {
+    grid-area: price;
+    text-align: right;
+  }
+  
+  .cart-summary {
+    position: static;
+  }
+}
+{% endstylesheet %}
+
+{% javascript %}
+  // JavaScript for cart functionality
+  document.addEventListener('DOMContentLoaded', function() {
+    // Quantity adjustment functionality
+    const decreaseButtons = document.querySelectorAll('.quantity-btn.decrease');
+    const increaseButtons = document.querySelectorAll('.quantity-btn.increase');
+    const quantityInputs = document.querySelectorAll('.quantity-input');
+    
+    decreaseButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const line = this.getAttribute('data-line');
+        const input = quantityInputs[line];
+        if (parseInt(input.value) > 1) {
+          input.value = parseInt(input.value) - 1;
+          updateCart();
+        }
+      });
+    });
+    
+    increaseButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const line = this.getAttribute('data-line');
+        const input = quantityInputs[line];
+        input.value = parseInt(input.value) + 1;
+        updateCart();
+      });
+    });
+    
+    quantityInputs.forEach(input => {
+      input.addEventListener('change', function() {
+        if (parseInt(this.value) < 1) {
+          this.value = 1;
+        }
+        updateCart();
+      });
+    });
+    
+    // Update cart function
+    function updateCart() {
+      const updateButton = document.querySelector('.update-cart');
+      if (updateButton) {
+        updateButton.click();
+      }
+    }
+    
+    // Animate cart items on load
+    const cartItems = document.querySelectorAll('.cart-item');
+    cartItems.forEach((item, index) => {
+      setTimeout(() => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(20px)';
+        item.style.transition = 'all 0.5s ease';
+        
+        setTimeout(() => {
+          item.style.opacity = '1';
+          item.style.transform = 'translateY(0)';
+        }, 50);
+      }, index * 100);
+    });
+    
+    // Add smooth scrolling to checkout button
+    const checkoutButton = document.querySelector('.checkout-btn');
+    if (checkoutButton) {
+      checkoutButton.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // Add loading state
+        const originalText = this.textContent;
+        this.textContent = 'Processing...';
+        this.disabled = true;
+        
+        // Simulate checkout process
+        setTimeout(() => {
+          // Submit the form
+          this.closest('form').submit();
+        }, 1000);
+      });
+    }
+  });
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:general.cart",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_express_checkout",
+      "label": "Show Express Checkout Buttons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_order_summary",
+      "label": "Show Order Summary",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Primary Color",
+      "default": "#007bff"
+    },
+    {
+      "type": "color",
+      "id": "secondary_color",
+      "label": "Secondary Color",
+      "default": "#6c757d"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,35 @@
+{% comment %}
+  CSS Variables snippet for defining theme-wide CSS variables
+  https://shopify.dev/docs/storefronts/themes/architecture/snippets
+{% endcomment %}
+
+<style>
+  :root {
+    /* Colors */
+    --color-background: {{ settings.background_color | default: '#FFFFFF' }};
+    --color-foreground: {{ settings.foreground_color | default: '#333333' }};
+    --color-accent: {{ settings.accent_color | default: '#007bff' }};
+    --color-secondary: {{ settings.secondary_color | default: '#6c757d' }};
+    --color-text: {{ settings.text_color | default: '#333333' }};
+    --color-text-light: {{ settings.text_color_light | default: '#6c757d' }};
+    --color-text-white: {{ settings.text_color_white | default: '#FFFFFF' }};
+    --color-button-primary: {{ settings.button_primary_color | default: '#007bff' }};
+    --color-button-primary-text: {{ settings.button_primary_text_color | default: '#FFFFFF' }};
+    --color-button-secondary: {{ settings.button_secondary_color | default: '#6c757d' }};
+    --color-button-secondary-text: {{ settings.button_secondary_text_color | default: '#FFFFFF' }};
+    
+    /* Typography */
+    --font-primary: {{ settings.type_primary_font.family | default: 'Work Sans' }};
+    --font-secondary: {{ settings.type_secondary_font.family | default: 'Work Sans' }};
+    --font-size-base: {{ settings.font_size_base | default: 16 }}px;
+    --font-size-heading-1: {{ settings.font_size_heading_1 | default: 36 }}px;
+    --font-size-heading-2: {{ settings.font_size_heading_2 | default: 28 }}px;
+    
+    /* Layout */
+    --page-width: {{ settings.max_page_width | default: '90rem' }};
+    --page-margin: {{ settings.min_page_margin | default: 20 }}px;
+    --section-spacing: {{ settings.section_spacing | default: 40 }}px;
+    --style-border-radius-inputs: {{ settings.input_corner_radius | default: 4 }}px;
+    --corner-radius: {{ settings.corner_radius | default: 4 }}px;
+  }
+</style>

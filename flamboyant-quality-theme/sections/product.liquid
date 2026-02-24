@@ -1,0 +1,252 @@
+{% comment %}
+  This section is used in the product template to render product page with
+  media, content, and add-to-cart form.
+
+  https://shopify.dev/docs/storefronts/themes/architecture/templates/product
+{% endcomment %}
+
+<div class="product-container">
+  <div class="product-images">
+    {% for image in product.images %}
+      {% render 'image', class: 'product-image', image: image %}
+    {% endfor %}
+  </div>
+
+  <div class="product-info">
+    <h1>{{ product.title }}</h1>
+    
+    {% if product.compare_at_price > product.price %}
+      <div class="price-container">
+        <span class="current-price">{{ product.price | money }}</span>
+        <span class="original-price">{{ product.compare_at_price | money }}</span>
+        <span class="discount-badge">Save {{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price }}%</span>
+      </div>
+    {% else %}
+      <p class="current-price">{{ product.price | money }}</p>
+    {% endif %}
+    
+    {% if product.available %}
+      <span class="availability-badge in-stock">In Stock</span>
+    {% else %}
+      <span class="availability-badge out-of-stock">Out of Stock</span>
+    {% endif %}
+    
+    <div class="product-description">
+      {{ product.description }}
+    </div>
+  </div>
+
+  <div class="product-form">
+    {% form 'product', product %}
+      {% assign current_variant = product.selected_or_first_available_variant %}
+
+      {% if product.variants.size > 1 %}
+        <div class="form-group">
+          <label for="variant-selector">Variant</label>
+          <select id="variant-selector" name="id">
+            {% for variant in product.variants %}
+              <option
+                value="{{ variant.id }}"
+                {% if variant == current_variant %}
+                  selected="selected"
+                {% endif %}
+              >
+                {{ variant.title }} - {{ variant.price | money }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+      {% else %}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+      {% endif %}
+
+      <div class="form-group">
+        <label for="quantity-input">Quantity</label>
+        <input type="number" id="quantity-input" name="quantity" min="1" value="1" class="quantity-input">
+      </div>
+
+      <div class="form-actions">
+        <input type="submit" value="Add to cart" class="btn btn-primary">
+        {{ form | payment_button }}
+      </div>
+    {% endform %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.product",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Product Layout",
+      "options": [
+        {
+          "value": "split",
+          "label": "Split View"
+        },
+        {
+          "value": "stack",
+          "label": "Stacked View"
+        }
+      ],
+      "default": "split"
+    },
+    {
+      "type": "select",
+      "id": "image_size",
+      "label": "Image Size",
+      "options": [
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_metafields",
+      "label": "Show Product Metafields",
+      "default": false
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}
+
+{% styles %}
+.product-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.product-images {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.product-image {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.product-info h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.price-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.current-price {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--color-foreground);
+}
+
+.original-price {
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: #6c757d;
+  text-decoration: line-through;
+}
+
+.discount-badge {
+  background-color: #dc3545;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.availability-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.availability-badge.in-stock {
+  background-color: #28a745;
+  color: white;
+}
+
+.availability-badge.out-of-stock {
+  background-color: #dc3545;
+  color: white;
+}
+
+.product-description {
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.product-form {
+  margin-top: 2rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.form-group select,
+.form-group input[type="number"] {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ced4da;
+  border-radius: var(--style-border-radius-inputs);
+  font-size: 1rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.form-actions input[type="submit"] {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .product-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+}
+{% endstyles %}

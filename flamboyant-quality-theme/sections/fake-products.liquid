@@ -1,0 +1,451 @@
+{% comment %}
+  This section displays fake products with realistic data for demonstration purposes.
+  It includes product images, descriptions, pricing, and inventory status.
+{% endcomment %}
+
+<div class="fake-products-section">
+  <h2 class="section-title">Featured Products</h2>
+  
+  <div class="fake-products-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+    {% comment %} Fake Product 1 {% endcomment %}
+    <div class="fake-product-card product-card">
+      <div class="product-image-container">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=premium%20wireless%20headphones%20with%20noise%20cancellation%20technology&image_size=square" alt="Premium Wireless Headphones" class="product-image" width="400" height="400">
+        <span class="discount-badge">Save 20%</span>
+      </div>
+      
+      <div class="product-info">
+        <h3 class="product-title">Premium Wireless Headphones</h3>
+        
+        <div class="price-container">
+          <span class="current-price">$199.99</span>
+          <span class="original-price">$249.99</span>
+        </div>
+        
+        <span class="availability-badge in-stock">In Stock (45)</span>
+        
+        <p class="product-description-short">High-quality wireless headphones with noise cancellation technology and 30-hour battery life. Perfect for music lovers and professionals on the go.</p>
+        
+        <div class="product-actions">
+          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+          <button class="btn btn-secondary view-details">View Details</button>
+        </div>
+      </div>
+    </div>
+    
+    {% comment %} Fake Product 2 {% endcomment %}
+    <div class="fake-product-card product-card">
+      <div class="product-image-container">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=smart%20fitness%20watch%20with%20heart%20rate%20monitoring&image_size=square" alt="Smart Fitness Watch" class="product-image" width="400" height="400">
+        <span class="discount-badge">Save 20%</span>
+      </div>
+      
+      <div class="product-info">
+        <h3 class="product-title">Smart Fitness Watch</h3>
+        
+        <div class="price-container">
+          <span class="current-price">$129.99</span>
+          <span class="original-price">$159.99</span>
+        </div>
+        
+        <span class="availability-badge in-stock">In Stock (28)</span>
+        
+        <p class="product-description-short">Track your fitness goals with this sleek smartwatch. Features heart rate monitoring, sleep tracking, and 50m water resistance.</p>
+        
+        <div class="product-actions">
+          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+          <button class="btn btn-secondary view-details">View Details</button>
+        </div>
+      </div>
+    </div>
+    
+    {% comment %} Fake Product 3 {% endcomment %}
+    <div class="fake-product-card product-card">
+      <div class="product-image-container">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=portable%20bluetooth%20speaker%20with%20water%20resistance&image_size=square" alt="Portable Bluetooth Speaker" class="product-image" width="400" height="400">
+        <span class="discount-badge">Save 18%</span>
+      </div>
+      
+      <div class="product-info">
+        <h3 class="product-title">Portable Bluetooth Speaker</h3>
+        
+        <div class="price-container">
+          <span class="current-price">$89.99</span>
+          <span class="original-price">$109.99</span>
+        </div>
+        
+        <span class="availability-badge out-of-stock">Out of Stock</span>
+        
+        <p class="product-description-short">Compact yet powerful portable Bluetooth speaker with 12-hour battery life and IPX7 water resistance. Perfect for outdoor adventures.</p>
+        
+        <div class="product-actions">
+          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+          <button class="btn btn-secondary view-details">View Details</button>
+        </div>
+      </div>
+    </div>
+    
+    {% comment %} Fake Product 4 {% endcomment %}
+    <div class="fake-product-card product-card">
+      <div class="product-image-container">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=wireless%20charging%20pad%20with%20led%20indicator&image_size=square" alt="Wireless Charging Pad" class="product-image" width="400" height="400">
+        <span class="discount-badge">Save 20%</span>
+      </div>
+      
+      <div class="product-info">
+        <h3 class="product-title">Wireless Charging Pad</h3>
+        
+        <div class="price-container">
+          <span class="current-price">$39.99</span>
+          <span class="original-price">$49.99</span>
+        </div>
+        
+        <span class="availability-badge in-stock">In Stock (67)</span>
+        
+        <p class="product-description-short">Fast wireless charging pad compatible with all Qi-enabled devices. Sleek design with LED indicator and overheating protection.</p>
+        
+        <div class="product-actions">
+          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+          <button class="btn btn-secondary view-details">View Details</button>
+        </div>
+      </div>
+    </div>
+    
+    {% comment %} Fake Product 5 {% endcomment %}
+    <div class="fake-product-card product-card">
+      <div class="product-image-container">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ergonomic%20office%20chair%20with%20mesh%20back&image_size=square" alt="Ergonomic Office Chair" class="product-image" width="400" height="400">
+        <span class="discount-badge">Save 14%</span>
+      </div>
+      
+      <div class="product-info">
+        <h3 class="product-title">Ergonomic Office Chair</h3>
+        
+        <div class="price-container">
+          <span class="current-price">$299.99</span>
+          <span class="original-price">$349.99</span>
+        </div>
+        
+        <span class="availability-badge in-stock">In Stock (15)</span>
+        
+        <p class="product-description-short">Comfortable ergonomic office chair with adjustable height, lumbar support, and breathable mesh back. Ideal for long workdays.</p>
+        
+        <div class="product-actions">
+          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+          <button class="btn btn-secondary view-details">View Details</button>
+        </div>
+      </div>
+    </div>
+    
+    {% comment %} Fake Product 6 {% endcomment %}
+    <div class="fake-product-card product-card">
+      <div class="product-image-container">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=digital%20camera%20bundle%20with%20lens%20and%20accessories&image_size=square" alt="Digital Camera Bundle" class="product-image" width="400" height="400">
+        <span class="discount-badge">Save 17%</span>
+      </div>
+      
+      <div class="product-info">
+        <h3 class="product-title">Digital Camera Bundle</h3>
+        
+        <div class="price-container">
+          <span class="current-price">$499.99</span>
+          <span class="original-price">$599.99</span>
+        </div>
+        
+        <span class="availability-badge in-stock">In Stock (8)</span>
+        
+        <p class="product-description-short">Beginner-friendly digital camera bundle including camera body, 18-55mm lens, memory card, and carrying case.</p>
+        
+        <div class="product-actions">
+          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+          <button class="btn btn-secondary view-details">View Details</button>
+        </div>
+      </div>
+    </div>
+    
+    {% comment %} Fake Product 7 {% endcomment %}
+    <div class="fake-product-card product-card">
+      <div class="product-image-container">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=gaming%20keyboard%20and%20mouse%20set%20with%20rgb%20lighting&image_size=square" alt="Gaming Keyboard and Mouse Set" class="product-image" width="400" height="400">
+        <span class="discount-badge">Save 25%</span>
+      </div>
+      
+      <div class="product-info">
+        <h3 class="product-title">Gaming Keyboard and Mouse Set</h3>
+        
+        <div class="price-container">
+          <span class="current-price">$149.99</span>
+          <span class="original-price">$199.99</span>
+        </div>
+        
+        <span class="availability-badge out-of-stock">Out of Stock</span>
+        
+        <p class="product-description-short">Mechanical gaming keyboard and mouse set with RGB lighting, programmable macros, and ergonomic design for extended gaming sessions.</p>
+        
+        <div class="product-actions">
+          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+          <button class="btn btn-secondary view-details">View Details</button>
+        </div>
+      </div>
+    </div>
+    
+    {% comment %} Fake Product 8 {% endcomment %}
+    <div class="fake-product-card product-card">
+      <div class="product-image-container">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=essential%20oil%20diffuser%20with%20led%20lights&image_size=square" alt="Essential Oil Diffuser" class="product-image" width="400" height="400">
+        <span class="discount-badge">Save 25%</span>
+      </div>
+      
+      <div class="product-info">
+        <h3 class="product-title">Essential Oil Diffuser</h3>
+        
+        <div class="price-container">
+          <span class="current-price">$59.99</span>
+          <span class="original-price">$79.99</span>
+        </div>
+        
+        <span class="availability-badge in-stock">In Stock (32)</span>
+        
+        <p class="product-description-short">Ultrasonic essential oil diffuser with 7-color LED lights, 4 timer settings, and whisper-quiet operation. Creates a relaxing atmosphere in any room.</p>
+        
+        <div class="product-actions">
+          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+          <button class="btn btn-secondary view-details">View Details</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Fake Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Featured Products"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Number of Columns",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 Column"
+        },
+        {
+          "value": "2",
+          "label": "2 Columns"
+        },
+        {
+          "value": "3",
+          "label": "3 Columns"
+        },
+        {
+          "value": "4",
+          "label": "4 Columns"
+        }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_out_of_stock",
+      "label": "Show Out of Stock Products",
+      "default": true
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}
+
+{% styles %}
+.fake-products-section {
+  padding: 4rem 0;
+  background-color: var(--color-background, #ffffff);
+}
+
+.section-title {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 3rem;
+  color: var(--color-foreground, #333333);
+}
+
+.fake-products-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.fake-product-card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.fake-product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.product-image-container {
+  position: relative;
+  overflow: hidden;
+  padding-top: 100%; /* 1:1 aspect ratio */
+}
+
+.product-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.fake-product-card:hover .product-image {
+  transform: scale(1.05);
+}
+
+.discount-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background-color: #dc3545;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  z-index: 1;
+}
+
+.product-info {
+  padding: 1.5rem;
+}
+
+.product-title {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: var(--color-foreground, #333333);
+}
+
+.price-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.current-price {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--color-foreground, #333333);
+}
+
+.original-price {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #6c757d;
+  text-decoration: line-through;
+}
+
+.availability-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.availability-badge.in-stock {
+  background-color: #28a745;
+  color: white;
+}
+
+.availability-badge.out-of-stock {
+  background-color: #dc3545;
+  color: white;
+}
+
+.product-description-short {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+  color: #6c757d;
+}
+
+.product-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.product-actions .btn {
+  flex: 1;
+  font-size: 0.9rem;
+  padding: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .fake-products-grid {
+    padding: 0 1rem;
+  }
+  
+  .product-actions {
+    flex-direction: column;
+  }
+}
+{% endstyles %}
+
+{% javascript %}
+  // Simple JavaScript for fake product interactions
+  document.addEventListener('DOMContentLoaded', function() {
+    // Add to Cart functionality
+    const addToCartButtons = document.querySelectorAll('.add-to-cart');
+    addToCartButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const productCard = this.closest('.fake-product-card');
+        const productTitle = productCard.querySelector('.product-title').textContent;
+        
+        // Show a simple alert for demonstration
+        alert(`Added ${productTitle} to cart!`);
+        
+        // Change button text temporarily
+        const originalText = this.textContent;
+        this.textContent = 'Added!';
+        this.classList.add('btn-success');
+        
+        setTimeout(() => {
+          this.textContent = originalText;
+          this.classList.remove('btn-success');
+        }, 1500);
+      });
+    });
+    
+    // View Details functionality
+    const viewDetailsButtons = document.querySelectorAll('.view-details');
+    viewDetailsButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const productCard = this.closest('.fake-product-card');
+        const productTitle = productCard.querySelector('.product-title').textContent;
+        
+        // Show a simple alert for demonstration
+        alert(`Viewing details for ${productTitle}!`);
+      });
+    });
+  });
+{% endjavascript %}

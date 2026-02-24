@@ -1,0 +1,88 @@
+{% comment %}
+  Meta Tags snippet for setting up SEO and social media meta tags
+  https://shopify.dev/docs/storefronts/themes/architecture/snippets
+{% endcomment %}
+
+<title>
+  {% if page_title %}
+    {{ page_title }}
+  {% else %}
+    {{ shop.name }}
+    {% if current_tags %}
+      &ndash; tagged "{{ current_tags | join: ', ' }}"
+    {% elsif current_collection %}
+      &ndash; {{ current_collection.title }}
+    {% elsif product %}
+      &ndash; {{ product.title }}
+    {% endif %}
+  {% endif %}
+</title>
+
+{% if page_description %}
+  <meta name="description" content="{{ page_description }}">
+{% elsif product %}
+  <meta name="description" content="{{ product.description | strip_html | truncatewords: 150 }}">
+{% elsif collection %}
+  <meta name="description" content="{{ collection.description | strip_html | truncatewords: 150 }}">
+{% elsif page %}
+  <meta name="description" content="{{ page.content | strip_html | truncatewords: 150 }}">
+{% endif %}
+
+<link rel="canonical" href="{{ canonical_url }}">
+
+{% if settings.favicon %}
+  <link rel="shortcut icon" href="{{ settings.favicon | image_url }}" type="image/png">
+{% endif %}
+
+{% if social_share_image %}
+  <meta property="og:image" content="{{ social_share_image | image_url: width: 1200 }}">
+{% elsif product and product.featured_image %}
+  <meta property="og:image" content="{{ product.featured_image | image_url: width: 1200 }}">
+{% elsif collection and collection.image %}
+  <meta property="og:image" content="{{ collection.image | image_url: width: 1200 }}">
+{% elsif blog and blog.image %}
+  <meta property="og:image" content="{{ blog.image | image_url: width: 1200 }}">
+{% elsif page and page.image %}
+  <meta property="og:image" content="{{ page.image | image_url: width: 1200 }}">
+{% endif %}
+
+<meta property="og:url" content="{{ canonical_url }}">
+
+{% if page_title %}
+  <meta property="og:title" content="{{ page_title }}">
+{% else %}
+  <meta property="og:title" content="{{ shop.name }}">
+{% endif %}
+
+{% if page_description %}
+  <meta property="og:description" content="{{ page_description }}">
+{% elsif product %}
+  <meta property="og:description" content="{{ product.description | strip_html | truncatewords: 150 }}">
+{% elsif collection %}
+  <meta property="og:description" content="{{ collection.description | strip_html | truncatewords: 150 }}">
+{% elsif page %}
+  <meta property="og:description" content="{{ page.content | strip_html | truncatewords: 150 }}">
+{% endif %}
+
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:site_name" content="{{ shop.name }}">
+
+{% if shop.currency == 'USD' %}
+  {% if product and product.price %}
+    <meta property="product:price:amount" content="{{ product.price | divided_by: 100.0 }}">
+    <meta property="product:price:currency" content="{{ shop.currency }}">
+  {% endif %}
+{% endif %}
+
+{% if blog %}
+  <link rel="alternate" type="application/rss+xml" title="{{ blog.title }}" href="{{ blog.url }}.rss">
+{% endif %}
+
+{% if template contains 'customers/' %}
+  <style>
+    .template-customers-login .header { display: none; }
+    .template-customers-register .header { display: none; }
+    .template-customers-password-recover .header { display: none; }
+    .template-customers-password-reset .header { display: none; }
+  </style>
+{% endif %}

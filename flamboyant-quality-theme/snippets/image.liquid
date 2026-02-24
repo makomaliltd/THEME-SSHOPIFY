@@ -1,0 +1,16 @@
+{% comment %}
+  Image snippet for displaying images with proper attributes and responsive behavior
+  https://shopify.dev/docs/storefronts/themes/architecture/snippets
+{% endcomment %}
+
+{% if image %}
+  {% assign image_url = image | image_url: width: width | default: image | image_url %}
+  <img
+    src="{{ image_url }}"
+    alt="{{ alt | default: image.alt | default: '' }}"
+    class="{{ class }}"
+    {% if width %}width="{{ width }}"{% endif %}
+    {% if height %}height="{{ height }}"{% endif %}
+    {% if url %}href="{{ url }}"{% endif %}
+  >
+{% endif %}

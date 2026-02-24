@@ -1,0 +1,400 @@
+{% comment %}
+  This section is used in the search template to render search results for
+  products, articles, and pages.
+
+  https://shopify.dev/docs/storefronts/themes/architecture/templates/search
+{% endcomment %}
+
+<div class="search-section">
+  <h1>{{ 'search.title' | t }}</h1>
+  
+  <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+    <div class="search-input-container">
+      <input
+        type="search"
+        size="50"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ 'search.placeholder' | t }}"
+        class="search-input"
+      >
+      <button type="submit" class="btn btn-primary search-submit">{{ 'search.submit' | t }}</button>
+    </div>
+  </form>
+
+  {% if search.performed %}
+    {% if search.results_count == 0 %}
+      <p>{{ 'search.no_results_html' | t: terms: search.terms }}</p>
+    {% else %}
+      <div class="search-results-container">
+        <div class="search-results-header">
+          <p>{{ 'search.results_for_html' | t: terms: search.terms, count: search.results_count }}</p>
+          
+          <div class="sort-options">
+            <label for="sort">Sort by:</label>
+            <select id="sort" class="sort-select">
+              <option value="relevance">Relevance</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="newest">Newest</option>
+            </select>
+          </div>
+        </div>
+
+        {% comment %} Product Filters {% endcomment %}
+        <div class="product-filters">
+          <h3>Filters</h3>
+          
+          <div class="filter-group">
+            <h4>Category</h4>
+            <div class="filter-options">
+              <label><input type="checkbox" class="filter-checkbox" value="electronics"> Electronics</label>
+              <label><input type="checkbox" class="filter-checkbox" value="home"> Home</label>
+              <label><input type="checkbox" class="filter-checkbox" value="fashion"> Fashion</label>
+              <label><input type="checkbox" class="filter-checkbox" value="accessories"> Accessories</label>
+            </div>
+          </div>
+          
+          <div class="filter-group">
+            <h4>Price Range</h4>
+            <div class="filter-options">
+              <label><input type="checkbox" class="filter-checkbox" value="0-50"> $0 - $50</label>
+              <label><input type="checkbox" class="filter-checkbox" value="50-100"> $50 - $100</label>
+              <label><input type="checkbox" class="filter-checkbox" value="100-200"> $100 - $200</label>
+              <label><input type="checkbox" class="filter-checkbox" value="200+"> $200+</label>
+            </div>
+          </div>
+          
+          <div class="filter-group">
+            <h4>Availability</h4>
+            <div class="filter-options">
+              <label><input type="checkbox" class="filter-checkbox" value="in-stock"> In Stock</label>
+              <label><input type="checkbox" class="filter-checkbox" value="out-of-stock"> Out of Stock</label>
+            </div>
+          </div>
+          
+          <div class="filter-actions">
+            <button class="btn btn-primary apply-filters">Apply Filters</button>
+            <button class="btn btn-secondary clear-filters">Clear All</button>
+          </div>
+        </div>
+
+        <div class="search-results">
+          {% paginate search.results by 20 %}
+            {% # Search result items may be an article, a page, or a product. %}
+            {% for result in search.results %}
+              <div class="search-result">
+                {% assign featured_image = result.featured_image | default: result.image %}
+                {% if featured_image %}
+                  {% render 'image', class: 'search-result__image', image: featured_image, url: result.url, width: 400 %}
+                {% else %}
+                  <div class="search-result__image-placeholder">
+                    <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect width="100" height="100" fill="#f0f0f0"/>
+                      <path d="M30 30L70 70M70 30L30 70" stroke="#ccc" stroke-width="2"/>
+                    </svg>
+                  </div>
+                {% endif %}
+                <div class="search-result__content">
+                  <h3>{{ result.title | link_to: result.url }}</h3>
+                  {% if result.price %}
+                    <p class="search-result__price">{{ result.price | money_with_currency }}</p>
+                  {% endif %}
+                  {% if result.description %}
+                    <p class="search-result__description">{{ result.description | truncate: 100 }}</p>
+                  {% endif %}
+                  <button class="btn btn-primary add-to-cart">Add to Cart</button>
+                </div>
+              </div>
+            {% endfor %}
+
+            {{ paginate | default_pagination }}
+          {% endpaginate %}
+        </div>
+      </div>
+    {% endif %}
+  {% endif %}
+</div>
+
+{% stylesheet %}
+.search-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.search-form {
+  margin-bottom: 2rem;
+}
+
+.search-input-container {
+  display: flex;
+  gap: 1rem;
+}
+
+.search-input {
+  flex: 1;
+  padding: 0.75rem;
+  border: 1px solid #ced4da;
+  border-radius: var(--style-border-radius-inputs);
+  font-size: 1rem;
+}
+
+.search-submit {
+  white-space: nowrap;
+}
+
+.search-results-container {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 2rem;
+}
+
+.search-results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  grid-column: 1 / -1;
+}
+
+.sort-options {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sort-select {
+  padding: 0.5rem;
+  border: 1px solid #ced4da;
+  border-radius: var(--style-border-radius-inputs);
+}
+
+.product-filters {
+  background-color: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 8px;
+  position: sticky;
+  top: 2rem;
+  align-self: start;
+}
+
+.filter-group {
+  margin-bottom: 1.5rem;
+}
+
+.filter-group h4 {
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.filter-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.filter-options label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.filter-actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.search-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.search-result {
+  background-color: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search-result:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.search-result__image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.search-result__image-placeholder {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fa;
+}
+
+.search-result__content {
+  padding: 1.5rem;
+}
+
+.search-result__content h3 {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.search-result__price {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.search-result__description {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+  color: #6c757d;
+}
+
+@media (max-width: 768px) {
+  .search-section {
+    padding: 1rem;
+  }
+  
+  .search-input-container {
+    flex-direction: column;
+  }
+  
+  .search-results-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .product-filters {
+    position: static;
+    margin-bottom: 2rem;
+  }
+  
+  .search-results {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  
+  .search-results-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
+{% endstylesheet %}
+
+{% javascript %}
+  // Simple JavaScript for search and filter functionality
+  document.addEventListener('DOMContentLoaded', function() {
+    // Search functionality
+    const searchForm = document.querySelector('.search-form');
+    if (searchForm) {
+      searchForm.addEventListener('submit', function(e) {
+        const searchInput = this.querySelector('.search-input');
+        if (!searchInput.value.trim()) {
+          e.preventDefault();
+          alert('Please enter a search term');
+        }
+      });
+    }
+    
+    // Filter functionality
+    const filterCheckboxes = document.querySelectorAll('.filter-checkbox');
+    const applyFiltersBtn = document.querySelector('.apply-filters');
+    const clearFiltersBtn = document.querySelector('.clear-filters');
+    
+    if (applyFiltersBtn) {
+      applyFiltersBtn.addEventListener('click', function() {
+        const selectedFilters = [];
+        filterCheckboxes.forEach(checkbox => {
+          if (checkbox.checked) {
+            selectedFilters.push(checkbox.value);
+          }
+        });
+        
+        alert(`Applied filters: ${selectedFilters.join(', ')}`);
+        // Here you would typically update the search results based on the selected filters
+      });
+    }
+    
+    if (clearFiltersBtn) {
+      clearFiltersBtn.addEventListener('click', function() {
+        filterCheckboxes.forEach(checkbox => {
+          checkbox.checked = false;
+        });
+        alert('Filters cleared');
+        // Here you would typically reset the search results
+      });
+    }
+    
+    // Sort functionality
+    const sortSelect = document.querySelector('.sort-select');
+    if (sortSelect) {
+      sortSelect.addEventListener('change', function() {
+        const selectedSort = this.value;
+        alert(`Sorted by: ${selectedSort}`);
+        // Here you would typically reorder the search results based on the selected sort option
+      });
+    }
+    
+    // Add to Cart functionality
+    const addToCartButtons = document.querySelectorAll('.add-to-cart');
+    addToCartButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const productCard = this.closest('.search-result');
+        const productTitle = productCard.querySelector('h3').textContent;
+        
+        alert(`Added ${productTitle} to cart!`);
+        
+        // Change button text temporarily
+        const originalText = this.textContent;
+        this.textContent = 'Added!';
+        this.classList.add('btn-success');
+        
+        setTimeout(() => {
+          this.textContent = originalText;
+          this.classList.remove('btn-success');
+        }, 1500);
+      });
+    });
+  });
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:general.search",
+  "settings": [
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search Placeholder",
+      "default": "Search products, articles, and pages"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "Show Filters",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sort_options",
+      "label": "Show Sort Options",
+      "default": true
+    }
+  ]
+}
+{% endschema %}
